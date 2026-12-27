@@ -2,6 +2,7 @@ export { injectRollupInputs }
 export { normalizeRollupInput }
 export type { InputOption }
 
+import path from 'path'
 import { assert } from './assert.js'
 import { isObject } from './isObject.js'
 
@@ -28,8 +29,16 @@ function normalizeRollupInput(input?: InputOption): Record<string, string> {
     input = [input]
   }
   if (Array.isArray(input)) {
-    return Object.fromEntries(input.map((input) => [input, input]))
+    const inputs = Object.fromEntries(input.map((input) => [getInputName(input), input]))
+    assert(Object.keys(inputs).length === input.length, { input })
+    return inputs
   }
   assert(isObject(input))
   return input
+}
+
+// Rollup refuses an absolute or relative path as name => we use the name Rollup would give
+function getInputName(input: string): string {
+  if (!path.isAbsolute(input) && !input.startsWith('.')) return input
+  return path.parse(input).name
 }
