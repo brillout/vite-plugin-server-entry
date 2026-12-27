@@ -30,7 +30,7 @@ function findRollupBundleEntry<OutputBundle extends Record<string, { name: strin
       entry.name === entryName ||
       (key.startsWith(keyStart) &&
         // Don't match `key === 'entry.server.js' && entry.name === 'entry.server'`
-        // https://github.com/brillout/vite-plugin-server-entry/pull/47
+        // https://github.com/brillout/vite-plugin-server-entry/pull/48
         entry.name === undefined)
     ) {
       if (!key.startsWith(keyStart)) {
