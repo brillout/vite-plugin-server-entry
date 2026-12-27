@@ -26,7 +26,8 @@ function findRollupBundleEntry<OutputBundle extends Record<string, { name: strin
   for (const key in bundle) {
     if (key.endsWith('.map')) continue // https://github.com/brillout/vite-plugin-ssr/issues/612
     const entry = bundle[key]!
-    if (entry.name === entryName || key.startsWith(keyStart)) {
+    // `entry.server.js` is another entry, named `entry.server`
+    if (entry.name === entryName || (entry.name === undefined && key.startsWith(keyStart))) {
       if (!key.startsWith(keyStart)) {
         foundWithWrongOutputPath = key
       } else {
