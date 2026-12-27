@@ -29,8 +29,13 @@ function normalizeRollupInput(input?: InputOption): Record<string, string> {
     input = [input]
   }
   if (Array.isArray(input)) {
-    const inputs = Object.fromEntries(input.map((input) => [getInputName(input), input]))
-    assert(Object.keys(inputs).length === input.length, { input })
+    const inputs: Record<string, string> = {}
+    for (const inputPath of new Set(input)) {
+      const name = getInputName(inputPath)
+      let nameUnique = name
+      for (let i = 2; nameUnique in inputs; i++) nameUnique = `${name}${i}`
+      inputs[nameUnique] = inputPath
+    }
     return inputs
   }
   assert(isObject(input))
@@ -38,7 +43,7 @@ function normalizeRollupInput(input?: InputOption): Record<string, string> {
 }
 
 // Rollup refuses an absolute or relative path as name => we use the name Rollup would give
-function getInputName(input: string): string {
-  if (!path.isAbsolute(input) && !input.startsWith('.')) return input
-  return path.parse(input).name
+function getInputName(inputPath: string): string {
+  if (!path.isAbsolute(inputPath) && !/^\.\.?\//.test(inputPath)) return inputPath
+  return path.parse(inputPath).name
 }
