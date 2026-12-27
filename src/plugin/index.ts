@@ -17,7 +17,7 @@ import {
   assertUsage,
   isNotNullish,
   injectRollupInputs,
-  nameServerEntryFile,
+  ensureServerEntryFileName,
   normalizeRollupInput,
   deepEqual,
   escapeRegex,
@@ -158,7 +158,7 @@ function serverProductionEntryPlugin(pluginConfigProvidedByLibrary: PluginConfig
             const { rollupOptions } = serverBuild
             const serverEntryName = getServerEntryName(rollupOptions.input)
             rollupOptions.input = injectRollupInputs({ [serverEntryName]: serverEntryVirtualId }, rollupOptions.input)
-            nameServerEntryFile(serverEntryName, rollupOptions.output)
+            ensureServerEntryFileName(serverEntryName, rollupOptions.output)
           }
         },
       },
