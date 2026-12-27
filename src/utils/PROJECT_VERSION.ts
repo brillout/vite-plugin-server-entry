@@ -1,1 +1,1 @@
-export const PROJECT_VERSION = '0.7.24' as const
+export const PROJECT_VERSION = '0.7.25' as const
