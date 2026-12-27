@@ -5,6 +5,7 @@ import { isNotNullish } from './isNullish.js'
 import path from 'path'
 import pc from '@brillout/picocolors'
 import { usageHintRollupEntryNames } from '../shared/usageHints.js'
+import type { ServerEntryName } from '../shared/serverEntryFileNameBase.js'
 
 // - `entry.name` can be `undefined` (which is unexpected)
 //   - It's unexpected in both situations:
@@ -16,7 +17,7 @@ import { usageHintRollupEntryNames } from '../shared/usageHints.js'
 //   - We use `key.startsWith(keyStart)` to pick the right one
 
 function findRollupBundleEntry<OutputBundle extends Record<string, { name: string | undefined }>>(
-  entryName: 'entry' | 'entryLibraries',
+  entryName: ServerEntryName,
   bundle: OutputBundle,
   outDir: string,
 ): OutputBundle[string] | null {

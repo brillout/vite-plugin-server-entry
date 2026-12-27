@@ -1,3 +1,4 @@
+export type ServerEntryName = typeof serverEntryFileNameBase | typeof serverEntryFileNameBaseAlternative
 /** Entry name, regular */
 export const serverEntryFileNameBase = 'entry'
 /** Entry name, fallback for Telefunc in case a framework such as SvelteKit generates a file with the same name dist/sever/entry.js */
