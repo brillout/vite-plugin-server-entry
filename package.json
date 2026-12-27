@@ -3,7 +3,7 @@
   "version": "0.7.24",
   "repository": "https://github.com/brillout/vite-plugin-server-entry",
   "dependencies": {
-    "@brillout/import": "^0.2.6",
+    "@brillout/import": "^0.2.7",
     "@brillout/picocolors": "^1.0.26"
   },
   "exports": {

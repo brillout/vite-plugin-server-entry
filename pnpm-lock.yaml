@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@brillout/import':
-        specifier: ^0.2.6
-        version: 0.2.6
+        specifier: ^0.2.7
+        version: 0.2.7
       '@brillout/picocolors':
         specifier: ^1.0.26
         version: 1.0.26
@@ -93,8 +93,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@brillout/import@0.2.6':
-    resolution: {integrity: sha512-1GUTmADc8trUC1YSW2lp9r6PmwluMoEyHajnE1kxVdbKGD0wJOlq/DvTWMUqLtBDCnQR+n//qgMtz6HwA/lotA==}
+  '@brillout/import@0.2.7':
+    resolution: {integrity: sha512-+7vSZCAKO1GJXPjK0P+QKICCF05Qgyu0fiHUGH1oL6pop8KexYw3EtAyJJojifpXIpNcOuxBcoYJwzPc5vOCwQ==}
 
   '@brillout/picocolors@1.0.26':
     resolution: {integrity: sha512-oJF92OEpzunaJyaEWXuS4PWY0k8JsqNO18kMf5hIwvsh+tyhbv+UwAnPPauSlO2eyvMSciui+YFKV9DEzTpmGA==}
@@ -836,7 +836,7 @@ snapshots:
   '@biomejs/cli-win32-x64@1.8.3':
     optional: true
 
-  '@brillout/import@0.2.6': {}
+  '@brillout/import@0.2.7': {}
 
   '@brillout/picocolors@1.0.26': {}
 
