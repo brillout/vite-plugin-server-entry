@@ -5,7 +5,8 @@ import type { ResolvedConfig } from 'vite'
 
 type OutputOptions = ResolvedConfig['build']['rollupOptions']['output']
 
-// With a fixed `entryFileNames` all entries get the same file name (e.g. React Router's `index.js`)
+// Vite applies the app's `output.entryFileNames` to our server entry as well. If it's a fixed name, such as
+// React Router's `index.js`, then our server entry would be saved at `index.js` instead of `entry.{js,mjs}`.
 function nameServerEntryFile(serverEntryName: string, output: OutputOptions): void {
   if (!output) return
   const outputs = Array.isArray(output) ? output : [output]
