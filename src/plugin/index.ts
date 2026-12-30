@@ -569,8 +569,9 @@ function getServerEntryName(input: InputOption | undefined, config: ConfigResolv
 
 // Astro saves its server at `entry.mjs`, while its `input` has another name => we'd take `entry.mjs`, and Astro's server
 // would be saved at `entry2.mjs`.
+// https://github.com/brillout/vite-plugin-server-entry/pull/49
 function isAstro(config: ConfigResolved): boolean {
-  return config.plugins.some((plugin) => plugin.name === 'astro:resolve-input')
+  return config.plugins.some((plugin) => plugin.name.startsWith('astro:'))
 }
 
 type SkipWrite = (fileContentCurrent: string) => boolean
