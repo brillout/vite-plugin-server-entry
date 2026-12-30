@@ -156,7 +156,7 @@ function serverProductionEntryPlugin(pluginConfigProvidedByLibrary: PluginConfig
 
           if (!config._vitePluginServerEntry.disableServerEntryEmit) {
             const { rollupOptions } = serverBuild
-            const serverEntryName = getServerEntryName(rollupOptions.input)
+            const serverEntryName = getServerEntryName(rollupOptions.input, config)
             rollupOptions.input = injectRollupInputs({ [serverEntryName]: serverEntryVirtualId }, rollupOptions.input)
             ensureServerEntryFileName(serverEntryName, rollupOptions.output)
           }
@@ -555,17 +555,22 @@ function getServerBuild(config: ConfigResolved): ConfigResolved['build'] | null 
   return config.build
 }
 
-function getServerEntryName(input: InputOption | undefined) {
+function getServerEntryName(input: InputOption | undefined, config: ConfigResolved) {
   const entries = normalizeRollupInput(input)
   assert(
     entries[serverEntryFileNameBase] !== serverEntryVirtualId &&
       entries[serverEntryFileNameBaseAlternative] !== serverEntryVirtualId,
   )
-  const serverEntryName = !entries[serverEntryFileNameBase]
-    ? serverEntryFileNameBase
-    : serverEntryFileNameBaseAlternative
+  const isTaken = entries[serverEntryFileNameBase] || isAstro(config)
+  const serverEntryName = !isTaken ? serverEntryFileNameBase : serverEntryFileNameBaseAlternative
   assert(!entries[serverEntryName])
   return serverEntryName
+}
+
+// Astro saves its server at `entry.mjs`, while its `input` has another name => we'd take `entry.mjs`, and Astro's server
+// would be saved at `entry2.mjs`.
+function isAstro(config: ConfigResolved): boolean {
+  return config.plugins.some((plugin) => plugin.name === 'astro:resolve-input')
 }
 
 type SkipWrite = (fileContentCurrent: string) => boolean
@@ -606,6 +611,5 @@ function writeAutoImporterFile(fileContentNew: string, skipWrite?: SkipWrite) {
 
 function isDev(configEnv: ConfigEnv): boolean {
   const { isPreview, command } = configEnv
-  assert(typeof isPreview === 'boolean')
   return command === 'serve' && !isPreview
 }
