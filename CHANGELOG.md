@@ -1,3 +1,12 @@
+## [0.7.26](https://github.com/brillout/vite-plugin-server-entry/compare/v0.7.25...v0.7.26) (2026-12-30)
+
+
+### Bug Fixes
+
+* build and start Astro apps ([#49](https://github.com/brillout/vite-plugin-server-entry/issues/49)) ([112b268](https://github.com/brillout/vite-plugin-server-entry/commit/112b268f30884aa6ac34cc28300b149c89d89177))
+
+
+
 ## [0.7.25](https://github.com/brillout/vite-plugin-server-entry/compare/v0.7.24...v0.7.25) (2026-12-27)
 
 
