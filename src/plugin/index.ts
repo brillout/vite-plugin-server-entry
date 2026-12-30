@@ -571,7 +571,9 @@ function getServerEntryName(input: InputOption | undefined, config: ConfigResolv
 // would be saved at `entry2.mjs`.
 // https://github.com/brillout/vite-plugin-server-entry/pull/49
 function isAstro(config: ConfigResolved): boolean {
-  return config.plugins.some((plugin) => plugin.name.startsWith('astro:'))
+  // Only `astro` itself has these: `@astrojs/vite-plugin-astro` also has `astro:*` plugins, but no server
+  const astroPlugins = ['astro:html', 'astro:scripts']
+  return config.plugins.some((plugin) => astroPlugins.includes(plugin.name))
 }
 
 type SkipWrite = (fileContentCurrent: string) => boolean
